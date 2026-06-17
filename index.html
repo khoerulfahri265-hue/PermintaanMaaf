@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💖 Maafin Ak Ya 💖</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== BINTANG JATUH / BERKILAU ===== */
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== HATI JATUH ===== */
+        .heart-rain {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.3);
+                opacity: 0;
+            }
+        }
+
+        /* ===== KELOPAK BUNGA SAKURA ===== */
+        .sakura {
+            position: fixed;
+            font-size: 20px;
+            animation: sakuraFloat linear forwards;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            opacity: 0.6;
+        }
+
+        @keyframes sakuraFloat {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(25vh) translateX(40px) rotate(90deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-30px) rotate(180deg);
+            }
+            75% {
+                transform: translateY(75vh) translateX(50px) rotate(270deg);
+            }
+            100% {
+                transform: translateY(110vh) translateX(-20px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== KARTU SURAT UTAMA ===== */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 620px;
+            padding: 20px;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .card {
+            background: linear-gradient(145deg, #fff5f7, #ffe8ee);
+            border-radius: 40px 40px 40px 12px;
+            padding: 40px 35px 35px;
+            box-shadow:
+                0 30px 80px rgba(255, 45, 117, 0.3),
+                0 0 0 2px rgba(255, 255, 255, 0.1),
+                inset 0 0 60px rgba(255, 182, 193, 0.15);
+            position: relative;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .card:hover {
+            transform: scale(1.01) rotate(-0.5deg);
+        }
+
+        /* ===== SEGEL AMPLOP ===== */
+        .seal {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d81b60;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 6px 24px rgba(216, 27, 96, 0.6);
+            animation: pulseSeal 2s ease-in-out infinite;
+            border: 3px solid #ffebf0;
+        }
+
+        @keyframes pulseSeal {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(216, 27, 96, 0.6);
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 6px 40px rgba(216, 27, 96, 0.9);
+                transform: translateX(-50%) scale(1.08);
+            }
+        }
+
+        /* ===== JUDUL ===== */
+        .title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4a0024;
+            margin-top: 10px;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            font-family: 'Georgia', serif;
+        }
+
+        .title .heart-icon {
+            color: #d81b60;
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            14% {
+                transform: scale(1.25);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.2);
+            }
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8d5a6b;
+            background: rgba(216, 27, 96, 0.08);
+            display: inline-block;
+            padding: 4px 28px;
+            border-radius: 30px;
+            margin: 0 auto 18px;
+            letter-spacing: 2px;
+            font-weight: 500;
+            width: fit-content;
+            border: 1px solid rgba(216, 27, 96, 0.15);
+        }
+
+        .subtitle-wrapper {
+            text-align: center;
+        }
+
+        /* ===== ISI SURAT ===== */
+        .letter-body {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 22px 26px;
+            border-radius: 24px 24px 24px 6px;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(4px);
+            margin: 6px 0 22px;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .greeting {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a0024;
+            margin-bottom: 10px;
+        }
+
+        .greeting span {
+            background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+            padding: 0 16px;
+            border-radius: 30px;
+            color: #4a0024;
+            display: inline-block;
+        }
+
+        .message {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: #2d1b24;
+            white-space: pre-line;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            text-align: justify;
+        }
+
+        .message .highlight {
+            color: #c2185b;
+            font-weight: 600;
+            background: linear-gradient(to right, rgba(216, 27, 96, 0.1), rgba(216, 27, 96, 0.05));
+            padding: 0 8px;
+            border-radius: 8px;
+        }
+
+        .message .big-heart {
+            color: #d81b60;
+            font-size: 1.4rem;
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        .message .maaf {
+            color: #d81b60;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            margin-top: 18px;
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #880e4f;
+            border-top: 2px dashed rgba(216, 27, 96, 0.2);
+            padding-top: 16px;
+        }
+
+        .signature .love-icon {
+            color: #d81b60;
+            font-size: 1.5rem;
+            animation: pulseSeal 1.8s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* ===== TOMBOL ===== */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 13px 28px;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 130px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d81b60, #ad1457);
+            color: #fff;
+            box-shadow: 0 8px 30px rgba(216, 27, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(216, 27, 96, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #4a0024;
+            border: 2px solid rgba(216, 27, 96, 0.25);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(216, 27, 96, 0.1);
+            border-color: #d81b60;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.95);
+        }
+
+        /* Efek denyut pada tombol utama */
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 60px;
+            border: 2px solid rgba(216, 27, 96, 0.3);
+            animation: ringPulse 2s ease-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ringPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: rgba(74, 0, 36, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .footer span {
+            background: rgba(216, 27, 96, 0.06);
+            padding: 2px 16px;
+            border-radius: 30px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            .card {
+                padding: 28px 18px 24px;
+            }
+            .title {
+                font-size: 1.6rem;
+            }
+            .message {
+                font-size: 0.95rem;
+                line-height: 1.9;
+            }
+            .letter-body {
+                padding: 16px 16px;
+            }
+            .btn {
+                padding: 11px 18px;
+                font-size: 0.85rem;
+                min-width: 100px;
+            }
+            .seal {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                top: -14px;
+            }
+        }
+
+        /* ===== MUSIC TOGGLE (opsional) ===== */
+        .music-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            background: rgba(216, 27, 96, 0.15);
+            border: 2px solid rgba(216, 27, 96, 0.3);
+            color: #d81b60;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(216, 27, 96, 0.2);
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(216, 27, 96, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== CANVAS BINTANG ===== -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- ===== MUSIC TOGGLE (hiasan) ===== -->
+    <button class="music-toggle" id="musicToggle" title="🎵 Efek hati (hiasan)">🎵</button>
+
+    <!-- ===== KARTU SURAT ===== -->
+    <div class="card-container">
+        <div class="card" id="suratCard">
+
+            <!-- Segel -->
+            <div class="seal">💌</div>
+
+            <!-- Judul -->
+            <div class="title">
+                <span class="heart-icon">💔</span> Maafin Ak Ya <span class="heart-icon">💔</span>
+            </div>
+            <div class="subtitle-wrapper">
+                <span class="subtitle">✦ untuk my princess ✦</span>
+            </div>
+
+            <!-- Isi Surat -->
+            <div class="letter-body">
+                <div class="greeting">🥺 <span>princess</span></div>
+                <div class="message" id="pesanSurat">
+                    <span class="maaf">Maafin ak yaaa, semuanya gara-gara ak.</span>
+
+                    ak terlalu khawatir sampe malah jadi pertengkaran karena suka nuduh² ngga jelas.
+
+                    <span class="highlight">maafin ak</span>
+
+                    yg waktu tadi kamu bilang:
+                    <span class="highlight">"selagi dia tau batasan dan ga respon cowo lain..."</span>
+
+                    Kmu beneran gitu kan? maaf ak perlu kepastian doang. ak percaya sama kmu, cuma kadang rasa takut ak terlalu gede.
+
+                    <span class="big-heart">💖</span>
+
+                    Sekali lagi, <span class="maaf">ak minta maaf,</span> truss yg tadi kmu ga serius inii kann
+
+                    <span class="highlight">Kalo dimaafin,balas di WA ya...</span>
+
+                    makasihhh 🤗
+                </div>
+                <div class="signature">
+                    dari pacar kmu temennya boemjin, <br>
+                    <span class="love-icon">🙏</span> <strong>maaf hehe</strong>
+                </div>
+            </div>
+
+            <!-- Tombol -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="btnKejutan">💕 Pesan Lain</button>
+                <button class="btn btn-secondary" id="btnReset">↺ Kembalikan</button>
+                <button class="btn btn-secondary" id="btnSakura">🌸 Sakura</button>
+            </div>
+
+            <div class="footer">
+                <span>💫 semoga kamu memaafkanku 💫</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================
+        // 1. BINTANG BERKILAUAN (Canvas)
+        // ================================================
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Star {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speed = Math.random() * 0.3 + 0.05;
+                this.opacity = Math.random() * 0.8 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+                this.phase = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.phase += this.twinkleSpeed;
+                this.opacity = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(this.phase));
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.reset();
+                    this.y = 0;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+                if (this.size > 1.5) {
+                    ctx.shadowColor = 'rgba(255, 200, 230, 0.5)';
+                    ctx.shadowBlur = 12;
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+            }
+        }
+
+        for (let i = 0; i < 120; i++) {
+            stars.push(new Star());
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        // ================================================
+        // 2. HATI JATUH + SAKURA
+        // ================================================
+        function createHeartRain() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-rain';
+            const emojis = ['❤️', '💖', '💕', '♥', '💗', '💘', '🥺', '🙏'];
+            heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+            heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+            heart.style.animationDelay = (Math.random() * 2) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.className = 'sakura';
+            sakura.textContent = ['🌸', '🌺', '🌸', '💮', '🌸', '🌷', '🌹'][Math.floor(Math.random() * 7)];
+            sakura.style.left = Math.random() * 100 + '%';
+            sakura.style.fontSize = (Math.random() * 18 + 14) + 'px';
+            sakura.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            sakura.style.animationDelay = (Math.random() * 3) + 's';
+            document.body.appendChild(sakura);
+
+            setTimeout(() => {
+                sakura.remove();
+            }, 14000);
+        }
+
+        let heartInterval = setInterval(createHeartRain, 700);
+        let sakuraInterval = setInterval(createSakura, 1400);
+
+        // ================================================
+        // 3. FUNGSI SURAT
+        // ================================================
+        const pesanSurat = document.getElementById('pesanSurat');
+
+        // Kumpulan variasi pesan maaf
+        const variasiPesan = [{
+            
+            ku bakal belajar buat lebih percaya sama kamu.</span>
+
+            Karena kamu terlalu berharga buat aku kehilangan hanya karena rasa khawatirku.
+
+            <span class="big-heart">❤️</span>
+
+            <span class="highlight">Balas di WA ya kalau kamu udah maafin aku...</span>
+
+            Aku nungguin. 🥺`
+        }];
+
+        let pesanAsli = pesanSurat.innerHTML;
+
+        function ubahPesan(index) {
+            const p = variasiPesan[index % variasiPesan.length];
+            const greetingEl = document.querySelector('.greeting span');
+            if (greetingEl) {
+                const emoji = p.judul.match(/^.{1,2}/)?.[0] || '🥺';
+                greetingEl.textContent = p.judul.replace(/^.{1,2}\s*/, '');
+                const parentGreeting = document.querySelector('.greeting');
+                if (parentGreeting) {
+                    parentGreeting.childNodes[0].textContent = emoji + ' ';
+                }
+            }
+            pesanSurat.innerHTML = p.isi;
+        }
+
+        function resetPesan() {
+            const greetingEl = document.querySelector('.greeting span');
+            if (greetingEl) {
+                const parentGreeting = document.querySelector('.greeting');
+                if (parentGreeting) {
+                    parentGreeting.childNodes[0].textContent = '🥺 ';
+                }
+                greetingEl.textContent = 'Sayangku,';
+            }
+            pesanSurat.innerHTML = pesanAsli;
+        }
+
+        // ================================================
+        // 4. EVENT LISTENER
+        // ================================================
+        let pesanIndex = 0;
+
+        document.getElementById('btnKejutan').addEventListener('click', function() {
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => { this.style.transform = ''; }, 200);
+
+            pesanIndex = (pesanIndex + 1) % variasiPesan.length;
+            ubahPesan(pesanIndex);
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeartRain, i * 120);
+            }
+
+            document.querySelector('.footer span').textContent = '🙏 semoga kamu memaafkanku 🙏';
+            setTimeout(() => {
+                document.querySelector('.footer span').textContent = '💫 semoga kamu memaafkanku 💫';
+            }, 3000);
+        });
+
+        document.getElementById('btnReset').addEventListener('click', function() {
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => { this.style.transform = ''; }, 200);
+            resetPesan();
+            document.querySelector('.footer span').textContent = '↺ kembali ke pesan awal';
+            setTimeout(() => {
+                document.querySelector('.footer span').textContent = '💫 semoga kamu memaafkanku 💫';
+            }, 2500);
+        });
+
+        document.getElementById('btnSakura').addEventListener('click', function() {
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => { this.style.transform = ''; }, 200);
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createSakura, i * 100);
+            }
+            for (let i = 0; i < 12; i++) {
+                setTimeout(createHeartRain, i * 120 + 300);
+            }
+
+            document.querySelector('.footer span').textContent = '🌸 semoga kita baikan lagi 🌸';
+            setTimeout(() => {
+                document.querySelector('.footer span').textContent = '💫 semoga kamu memaafkanku 💫';
+            }, 3500);
+        });
+
+        // ================================================
+        // 5. MUSIC TOGGLE
+        // ================================================
+        let musicOn = false;
+        document.getElementById('musicToggle').addEventListener('click', function() {
+            musicOn = !musicOn;
+            this.textContent = musicOn ? '🔊' : '🎵';
+            this.style.background = musicOn ? 'rgba(216,27,96,0.3)' : 'rgba(216,27,96,0.15)';
+
+            if (musicOn) {
+                document.querySelector('.card').style.boxShadow =
+                    '0 30px 80px rgba(255,45,117,0.5), 0 0 0 2px rgba(255,255,255,0.2), inset 0 0 80px rgba(255,182,193,0.2)';
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(createHeartRain, i * 150);
+                }
+            } else {
+                document.querySelector('.card').style.boxShadow =
+                    '0 30px 80px rgba(255,45,117,0.3), 0 0 0 2px rgba(255,255,255,0.1), inset 0 0 60px rgba(255,182,193,0.15)';
+            }
+        });
+
+        // ================================================
+        // 6. KLIK KARTU UNTUK KEJUTAN
+        // ================================================
+        document.getElementById('suratCard').addEventListener('dblclick', function(e) {
+            if (e.target.closest('button')) return;
+            for (let i = 0; i < 18; i++) {
+                setTimeout(createHeartRain, i * 90);
+            }
+            document.querySelector('.footer span').textContent = '🥺 aku serius minta maaf 🥺';
+            setTimeout(() => {
+                document.querySelector('.footer span').textContent = '💫 semoga kamu memaafkanku 💫';
+            }, 3000);
+        });
+
+        // ================================================
+        // 7. INISIALISASI
+        // ================================================
+        console.log('💔 Surat permintaan maaf siap!');
+        console.log('🙏 Semoga kamu memaafkanku...');
+    </script>
+
+</body>
+</html>
